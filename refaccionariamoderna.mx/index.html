@@ -1,0 +1,93 @@
+<!doctype html><html lang="es-MX"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Refaccionaria Moderna | Encuentra tu refacción</title>
+<link rel="icon" type="image/webp" href="https://raw.githubusercontent.com/gmmfelipearturo-code/elbuenpipe/b34f135d35bb65ac0255d6a4a96a12b425452039/mediaweb/r.moderna/logo.r.moderna.webp">
+<meta name="claude:search" content="Prototipo de sitio web para Refaccionaria Moderna. Permite buscar refacciones por vehículo, número de parte o VIN, armar una solicitud de cotización y ver la ubicación. Diseño verde y blanco con datos de ejemplo.">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700&family=Sora:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{--g:#0a8a43;--gd:#065a2d;--t:#10261a;--m:#4d6356;--l:#cfe0d5;--glass:rgba(255,255,255,.62);color-scheme:light;box-sizing:border-box;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:100px}
+body{margin:0;color:var(--t);font:500 1rem/1.6 Manrope,Arial,sans-serif;background:#f6faf7 radial-gradient(circle at 10% 15%,#bdeccd 0,transparent 32%),radial-gradient(circle at 92% 45%,#d7f3a8 0,transparent 28%),radial-gradient(circle at 25% 85%,#c6ebe0 0,transparent 30%);background-color:#f6faf7;background-attachment:fixed}
+h1,h2,h3{font-family:Sora,Arial,sans-serif;line-height:1.15;letter-spacing:-.025em;margin:0 0 .6rem}
+h1{font-size:clamp(2.3rem,7vw,4.4rem);font-weight:800}h2{font-size:clamp(1.7rem,4vw,2.5rem)}h3{font-size:1.1rem}
+.glass,header,.search,.list article,.cols>div,form,#local,.widget{background:var(--glass);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);border:1px solid #fff;box-shadow:0 14px 40px rgba(6,90,45,.13),inset 0 1px 0 #fff}
+header{position:sticky;top:calc(env(safe-area-inset-top,0px) + 8px);z-index:5;display:flex;align-items:center;gap:1rem;margin:8px 3vw;padding:.45rem 1rem;border-radius:20px}
+header img{width:64px;height:54px;object-fit:contain;border-radius:10px;background:#fff}
+nav{margin-left:auto;display:flex;gap:1.2rem}nav a{color:var(--t);text-decoration:none;font-weight:700}
+section{padding:3.5rem 5vw;max-width:1100px;margin:auto}
+.hero{text-align:center;padding-top:2.5rem}.hero>p{color:var(--m);font-size:1.15rem}
+.search{text-align:left;border-radius:28px;padding:clamp(1rem,3vw,2rem);margin-top:1.5rem}
+.tabs,.row{display:flex;flex-wrap:wrap;gap:.6rem}.tabs{background:#e3efe7;padding:5px;border-radius:16px}.tabs button{flex:1}
+button,.btn{font:700 1rem Manrope,Arial,sans-serif;border:0;border-radius:12px;padding:.75rem 1.15rem;background:linear-gradient(135deg,#0d9a4c,var(--gd));color:#fff;cursor:pointer;text-decoration:none;box-shadow:0 6px 16px rgba(6,90,45,.25);transition:transform .2s}
+button:active,.btn:active{transform:scale(.96)}
+.tabs button{background:transparent;color:var(--t);box-shadow:none;padding:.65rem .4rem}.tabs button[aria-selected=true]{background:#fff;color:var(--gd);box-shadow:0 3px 10px rgba(6,90,45,.18)}
+#go{width:100%;font-size:1.1rem;padding:1rem}
+label{display:block;font-weight:700;font-size:.9rem;flex:1 1 170px}
+input,select{display:block;width:100%;margin-top:.3rem;padding:.85rem;font:inherit;font-size:1rem;color:var(--t);background:#fff;border:1px solid var(--l);border-radius:12px}
+:focus-visible{outline:3px solid #f2b705;outline-offset:2px}.pane{margin:1rem 0}[hidden]{display:none!important}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem;margin-top:1.2rem}.chips button{background:var(--glass);color:var(--gd);border:1px solid #fff;border-radius:99px}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1.2rem}
+.list article{border-radius:22px;padding:1.3rem;display:flex;flex-direction:column;gap:.7rem;transition:transform .25s}.list article:hover{transform:translateY(-6px)}
+.list small{display:inline-block;background:#dcf2e3;color:var(--gd);border-radius:99px;padding:.15rem .7rem;font-weight:700}
+.price{font:800 1.7rem Sora,Arial,sans-serif;margin-top:auto}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.2rem}.cols>div{border-radius:22px;padding:1.4rem}
+#local,form{border-radius:24px;padding:1.6rem}#local{margin-inline:5vw}form{max-width:620px}form label{margin-bottom:.8rem}
+.check{display:flex;gap:.6rem;font-weight:500}.check input{width:auto;margin:0}
+.fade{opacity:0;transform:translateY(34px) scale(.98);transition:opacity .8s,transform .8s}.fade.on{opacity:1;transform:none}
+footer{padding:2rem 5vw 7rem;text-align:center;color:var(--m)}
+.widget{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:8;display:flex;gap:.5rem;padding:.45rem;border-radius:20px;white-space:nowrap}
+@media(max-width:600px){nav{display:none}header span{margin-left:auto}section{padding:2.5rem 5vw}}
+@media(prefers-reduced-motion:reduce){.fade{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+.acts{display:flex;gap:.5rem;margin-left:1.2rem}nav{margin-left:auto}
+.soft{background:#fff;color:var(--gd);border:1px solid var(--l);box-shadow:none}.mob,.widget{display:none}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;max-width:1100px;margin:auto;padding:3rem 5vw;align-items:stretch}
+.duo>section{padding:0;margin:0;display:flex;flex-direction:column}.duo form{flex:1;max-width:none;margin:0}
+#cart{min-height:1.6em}.duo>aside{margin:0}
+dialog{width:min(420px,92vw);max-height:85vh;border:1px solid #fff;border-radius:24px;padding:1.4rem;color:var(--t);background:rgba(255,255,255,.93);backdrop-filter:blur(20px);box-shadow:0 24px 70px rgba(6,60,30,.3)}
+dialog::backdrop{background:rgba(6,40,20,.35)}dialog .x{float:right;padding:.4rem .7rem}dialog form{border:0;box-shadow:none;background:none;padding:0}
+#menu>a,#menu summary{display:block;padding:.8rem 0;border-bottom:1px solid var(--l);color:var(--t);font-weight:700;text-decoration:none;cursor:pointer}#menu>button:last-child{width:100%;margin-top:1rem}
+.item{display:flex;justify-content:space-between;align-items:center;gap:.5rem;margin:.6rem 0}
+@media(min-width:801px){.duo{grid-template-rows:auto 1fr;row-gap:0}.duo>section{display:grid;grid-row:1/3;grid-template-rows:subgrid}.duo>section>h2{grid-row:1}.duo>section>#cart{display:none}.duo>aside{grid-column:2;grid-row:2}.duo>section>form{grid-row:2}}
+@media(max-width:800px){nav,#local,.acts [data-open=login]{display:none}.mob{display:block}.acts{margin-left:auto}.acts button{padding:.55rem .75rem;font-size:.9rem}.duo{grid-template-columns:1fr}footer{padding-bottom:2rem}}
+</style></head><body>
+<header><img src="https://raw.githubusercontent.com/gmmfelipearturo-code/elbuenpipe/b34f135d35bb65ac0255d6a4a96a12b425452039/mediaweb/r.moderna/logo.r.moderna.webp" alt="Logo Refaccionaria Moderna"><nav><a href="#catalogo">Catálogo</a><a href="#local">Ubicación</a><a href="#cotizar">Cotizar</a></nav><div class="acts"><button class="soft" data-open="login">Iniciar sesión</button><button data-open="carrito">Carrito (<span id="n">0</span>)</button><button class="soft mob" data-open="menu" aria-label="Abrir menú">☰</button></div></header>
+<main>
+<section class="hero" id="inicio"><h1>¿Qué refacción necesitas?</h1><p>Elige cómo buscar. Luego agrega la pieza y pide tu cotización.</p>
+<div class="search"><div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-p="auto">Mi auto</button><button role="tab" aria-selected="false" data-p="parte">Número de parte</button><button role="tab" aria-selected="false" data-p="vin">VIN</button></div>
+<div class="pane row" id="auto"><label>Año<select><option>2015</option><option>2018</option><option>2022</option></select></label><label>Marca<select><option>Nissan</option><option>Hyundai</option><option>Volkswagen</option></select></label><label>Modelo<input placeholder="Ej. Versa, Tucson, Jetta"></label><label>Pieza<input id="q" placeholder="Ej. balatas"></label></div>
+<div class="pane" id="parte" hidden><label>Número de parte o SKU<input id="sku" placeholder="Ej. RM-BAL-001"></label></div>
+<div class="pane" id="vin" hidden><label>VIN (17 caracteres)<input id="v" maxlength="17" placeholder="Ej. 3N1CN7AD0KL000000"></label></div>
+<button id="go">Buscar refacción</button> <p id="msg" role="status"></p></div><div class="chips" aria-label="Categorías"><button data-c="balatas">Frenos</button><button data-c="amortiguador">Suspensión</button><button data-c="filtro">Filtros</button><button data-c="aceite">Aceites</button><button data-c="bateria">Baterías</button><button data-c="">Ver todo</button></div></section>
+<section id="catalogo" class="fade"><h2>Resultados</h2><p>Precios y existencias de ejemplo. La compatibilidad se confirma en mostrador.</p><div class="list" id="list"></div></section>
+<section class="fade"><h2>Compra sin vueltas</h2><div class="cols"><div><h3>1. Busca</h3><p>Con tu auto o el número de la pieza.</p></div><div><h3>2. Cotiza</h3><p>Junta varias piezas en una sola solicitud.</p></div><div><h3>3. Recoge</h3><p>Confirma existencia antes de ir a la sucursal.</p></div></div></section>
+<div class="duo fade"><section id="cotizar"><h2>Pide tu cotización</h2><p id="cart">Aún no agregas piezas. Elige una en el catálogo.</p>
+<form id="f"><label>Nombre<input required autocomplete="name"></label><label>Teléfono (10 dígitos)<input required type="tel" inputmode="numeric" pattern="[0-9]{10}" autocomplete="tel-national"></label>
+<label class="check"><input type="checkbox" required> Acepto que usen estos datos solo para responder mi cotización.</label><p><button>Probar solicitud</button></p><p id="ok" role="status"></p></form></section><aside id="local"><h2>Visítanos</h2><p><strong>Refaccionaria Moderna</strong></p><p>Dirección: por confirmar<br>Teléfono: por confirmar<br>Horario: por confirmar</p><a class="btn" href="https://maps.app.goo.gl/97otFfHRjvzphNZG8" target="_blank" rel="noopener">Cómo llegar</a></aside></div>
+</main>
+<footer><strong>Refaccionaria Moderna</strong><br>Prototipo de demostración. No envía ni guarda datos.</footer>
+<div class="widget"><button class="soft" data-open="menu">☰ Menú</button><a class="btn" href="#inicio">Buscar</a><button data-open="carrito">Carrito (<span id="m">0</span>)</button></div>
+<dialog id="menu"><button class="soft x">Cerrar</button><h3>Menú</h3><a href="#inicio">Buscar refacción</a><a href="#catalogo">Catálogo</a><a href="#cotizar">Cotizar</a><details><summary>Visítanos</summary><p>Dirección, teléfono y horario por confirmar.</p><a href="https://maps.app.goo.gl/97otFfHRjvzphNZG8" target="_blank" rel="noopener">Abrir en Google Maps</a></details><button data-open="login">Iniciar sesión</button></dialog>
+<dialog id="carrito"><button class="soft x">Cerrar</button><h3>Tu carrito</h3><div id="items"></div><p id="total"></p><a class="btn" href="#cotizar">Cotizar estas piezas</a></dialog>
+<dialog id="login"><button class="soft x">Cerrar</button><h3>Iniciar sesión</h3><p>Demostración: no escribas datos reales.</p><form id="lf"><label>Correo<input type="email" required placeholder="cliente@ejemplo.com"></label><button>Continuar</button><p id="lm" role="status"></p></form></dialog>
+<script>
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
+const P=[['Balatas delanteras','RM-BAL-001',549,'En existencia'],['Amortiguador delantero','RM-AMO-014',989,'En existencia'],['Filtro de aceite','RM-FIL-007',129,'En existencia'],['Aceite sintético 0W-20, 4.73 L','RM-ACE-020',899,'Sobre pedido'],['Batería 12 V','RM-BAT-047',2290,'En existencia']];
+let cart=[],tab='auto';
+const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+function show(a){$('#list').innerHTML=a.length?a.map(p=>`<article><div><h3>${p[0]}</h3><small>${p[1]}, ${p[3]}</small></div><span class="price">$${p[2].toLocaleString('es-MX')}</span><button data-s="${p[1]}">${cart.includes(p[1])?'Agregada':'Agregar a cotización'}</button></article>`).join(''):'<p>No encontramos esa pieza. Prueba con otra palabra o pide una cotización.</p>'}
+show(P);
+all('[role=tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.p;all('[role=tab]').forEach(x=>x.setAttribute('aria-selected',x===b));all('.pane').forEach(x=>x.hidden=x.id!==tab);$('#msg').textContent=''});
+all('[data-c]').forEach(b=>b.onclick=()=>{show(P.filter(p=>norm(p[0]).includes(b.dataset.c)));$('#catalogo').scrollIntoView()});
+all('.pane input').forEach(i=>i.onkeydown=e=>{if(e.key==='Enter')$('#go').click()});
+$('#go').onclick=()=>{if(tab==='vin'){$('#msg').textContent=/^[A-HJ-NPR-Z0-9]{17}$/i.test($('#v').value)?'Formato válido. Un asesor tendría que confirmar la pieza.':'Revisa el VIN: son 17 caracteres, sin I, O ni Q.';return}
+const q=norm($(tab==='auto'?'#q':'#sku').value);show(P.filter(p=>norm(p[0]+' '+p[1]).includes(q)));$('#catalogo').scrollIntoView()};
+function upd(){$('#n').textContent=$('#m').textContent=cart.length;const a=cart.map(c=>P.find(p=>p[1]===c));$('#cart').textContent=a.length?'Tu solicitud: '+a.map(p=>p[0]).join(', '):'Aún no agregas piezas.';$('#items').innerHTML=a.map(p=>`<div class="item"><span>${p[0]}<br>$${p[2].toLocaleString('es-MX')}</span><button class="soft" data-r="${p[1]}">Quitar</button></div>`).join('')||'<p>Tu carrito está vacío.</p>';$('#total').textContent=a.length?'Total de ejemplo: $'+a.reduce((t,p)=>t+p[2],0).toLocaleString('es-MX'):''}
+$('#list').onclick=e=>{const c=e.target.dataset.s;if(!c)return;if(!cart.includes(c))cart.push(c);e.target.textContent='Agregada';upd()};
+$('#items').onclick=e=>{const c=e.target.dataset.r;if(!c)return;cart=cart.filter(x=>x!==c);upd();const b=$(`[data-s="${c}"]`);if(b)b.textContent='Agregar a cotización'};
+all('[data-open]').forEach(b=>b.onclick=()=>{all('dialog[open]').forEach(d=>d.close());$('#'+b.dataset.open).showModal()});
+all('.x,dialog a').forEach(b=>b.addEventListener('click',()=>b.closest('dialog').close()));
+$('#lf').onsubmit=e=>{e.preventDefault();$('#lm').textContent='Demostración: el acceso real aún no está conectado.';e.target.reset()};
+upd();
+$('#f').onsubmit=e=>{e.preventDefault();$('#ok').textContent=cart.length?'Prueba completa. En el sitio real aquí se enviaría tu solicitud.':'Agrega al menos una pieza del catálogo.'};
+if('IntersectionObserver' in window){const o=new IntersectionObserver(es=>es.forEach(x=>x.target.classList.toggle('on',x.isIntersecting)),{threshold:.08});all('.fade').forEach(x=>o.observe(x))}else all('.fade').forEach(x=>x.classList.add('on'));
+</script></body></html>
